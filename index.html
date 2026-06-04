@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Образовательная платформа — Личные кабинеты</title>
+<title>Репетитор Онлайн — Личные кабинеты</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
   onload="window._katexReady=true"></script>
 <style>
   :root {
-    --bg: #f4f7fb;
+    --bg: #ecfdf5;
     --bg2: #ffffff;
-    --border: #e2e8f0;
-    --text: #1e293b;
-    --text2: #64748b;
-    --text3: #94a3b8;
-    --accent: #6366f1;
-    --accent-bg: #eef2ff;
+    --border: #d1fae5;
+    --text: #064e3b;
+    --text2: #047857;
+    --text3: #6ee7b7;
+    --accent: #059669;
+    --accent-bg: #d1fae5;
     --green: #10b981;
     --green-bg: #ecfdf5;
     --red: #ef4444;
@@ -30,22 +31,22 @@
     --radius: 12px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  body { font-family: 'Montserrat', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
   input, textarea, select, button { font-family: inherit; }
 
   /* ---------- AUTH SCREEN ---------- */
-  #auth-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+  #auth-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; background: var(--bg); }
   .auth-box { background: var(--bg2); border-radius: 24px; padding: 2.5rem; width: 100%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
-  .auth-box h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .auth-box h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent); }
   .auth-box p { font-size: 0.85rem; color: var(--text2); margin-bottom: 1.5rem; }
   .auth-tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; background: var(--bg); padding: 4px; border-radius: 12px; }
   .tab-btn { flex: 1; padding: 8px; border: none; background: transparent; border-radius: 8px; font-size: 0.85rem; cursor: pointer; color: var(--text2); transition: all 0.2s; }
-  .tab-btn.active { background: var(--accent); color: white; box-shadow: 0 2px 4px rgba(99,102,241,0.2); }
+  .tab-btn.active { background: var(--accent); color: white; box-shadow: 0 2px 4px rgba(5,150,105,0.2); }
   .field { margin-bottom: 1rem; }
   .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text2); margin-bottom: 5px; }
   .field input, .field select { width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: 10px; font-size: 0.9rem; background: var(--bg2); color: var(--text); transition: all 0.2s; }
-  .field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
-  .btn-primary { width: 100%; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(5,150,105,0.1); }
+  .btn-primary { width: 100%; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
   .btn-primary:hover { transform: translateY(-2px); }
   .error-msg { color: var(--red); font-size: 0.82rem; margin-top: 0.75rem; text-align: center; }
 
@@ -53,7 +54,7 @@
   #app { display: none; min-height: 100vh; }
   .topbar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
   .topbar-left { display: flex; align-items: center; gap: 12px; }
-  .topbar h2 { font-size: 1rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .topbar h2 { font-size: 1rem; font-weight: 700; color: var(--accent); }
   .topbar-role { font-size: 0.75rem; padding: 4px 12px; border-radius: 20px; font-weight: 600; }
   .role-tutor { background: var(--accent-bg); color: var(--accent); }
   .role-student { background: var(--green-bg); color: var(--green); }
@@ -78,13 +79,18 @@
   .add-student-form { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
   .add-student-form input { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem; margin-bottom: 8px; background: var(--bg2); color: var(--text); }
   .add-student-form input:focus { outline: none; border-color: var(--accent); }
-  .btn-add { width: 100%; padding: 10px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+  .btn-add { width: 100%; padding: 10px; background: var(--accent); color: white; border: none; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
 
   /* ---------- EDITOR ---------- */
   .editor-area { padding: 2rem; background: var(--bg); overflow-y: auto; }
   .editor-empty { display: flex; align-items: center; justify-content: center; height: 400px; color: var(--text3); font-size: 0.9rem; }
   .editor-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
   .editor-header h2 { font-size: 1.25rem; font-weight: 700; }
+  .editor-tabs { display: flex; gap: 8px; margin-bottom: 1rem; border-bottom: 2px solid var(--border); }
+  .editor-tab { padding: 8px 16px; background: none; border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--text2); transition: all 0.2s; }
+  .editor-tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); margin-bottom: -2px; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
   .tool-btn { padding: 6px 14px; border: 1px solid var(--border); background: var(--bg2); border-radius: 20px; font-size: 0.8rem; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-weight: 500; }
   .tool-btn:hover { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-2px); }
@@ -114,17 +120,27 @@
   .quiz-option-row input[type=radio] { cursor: pointer; width: 20px; height: 20px; }
   .quiz-option-row .rm-opt { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 1.2rem; padding: 0 6px; }
   .add-opt-btn { font-size: 0.8rem; color: var(--accent); cursor: pointer; border: none; background: none; padding: 6px 0; font-weight: 600; }
-  .save-btn { padding: 10px 24px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
+  .save-btn { padding: 10px 24px; background: var(--green); color: white; border: none; border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
   .save-btn:hover { transform: translateY(-2px); }
   .saved-notice { font-size: 0.8rem; color: var(--green); margin-left: 10px; opacity: 0; transition: opacity 0.3s; }
   .saved-notice.show { opacity: 1; }
   .github-info { background: var(--orange-bg); border: 1px solid #fed7aa; border-radius: 10px; padding: 12px 16px; font-size: 0.8rem; color: var(--orange); margin-bottom: 1rem; }
   .move-btn { font-size: 0.75rem; padding: 3px 8px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: var(--bg2); color: var(--text3); }
+  
+  /* HOMEWORK STYLES */
+  .homework-form { background: var(--bg); padding: 16px; border-radius: 12px; margin-bottom: 20px; }
+  .homework-form input, .homework-form textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; background: var(--bg2); }
+  .homework-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .homework-item-info { flex: 1; }
+  .homework-item-title { font-weight: 600; }
+  .homework-item-deadline { font-size: 0.7rem; color: var(--text3); }
+  .homework-item-desc { font-size: 0.8rem; color: var(--text2); margin-top: 4px; }
+  .del-hw-btn { background: none; border: none; color: var(--red); cursor: pointer; font-size: 1.2rem; padding: 0 8px; }
 
   /* ---------- STUDENT VIEW ---------- */
   #student-panel { display: none; }
   .student-view { max-width: 900px; margin: 0 auto; padding: 2rem; }
-  .student-view h1 { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.25rem; }
+  .student-view h1 { font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 0.25rem; }
   .student-view .subtitle { color: var(--text3); font-size: 0.9rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem; }
   .view-block { margin-bottom: 2rem; animation: fadeIn 0.3s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -145,7 +161,7 @@
   .quiz-opt.wrong { background: var(--red-bg); border-color: #fca5a5; color: var(--red); }
   .quiz-opt.selected { border-color: var(--accent); background: var(--accent-bg); transform: scale(1.02); }
   .quiz-check-btn { margin-top: 12px; padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-  .quiz-check-btn:hover { background: #5b21b6; transform: translateY(-2px); }
+  .quiz-check-btn:hover { background: #047857; transform: translateY(-2px); }
   .quiz-result { margin-top: 12px; font-size: 0.85rem; font-weight: 600; padding: 8px 12px; border-radius: 8px; }
   .quiz-result.ok { background: var(--green-bg); color: var(--green); }
   .quiz-result.fail { background: var(--red-bg); color: var(--red); }
@@ -153,6 +169,8 @@
   .file-download-btn:hover { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-2px); }
   .divider-block { border: none; border-top: 2px dashed var(--border); margin: 1rem 0; }
   .callout-block { padding: 16px 20px; border-left: 4px solid var(--accent); background: var(--accent-bg); border-radius: 12px; font-size: 0.95rem; line-height: 1.6; }
+  .stats-block { background: var(--accent-bg); border-radius: 12px; padding: 12px 16px; margin-top: 10px; font-size: 0.8rem; color: var(--accent); }
+  .overdue { border-left: 4px solid var(--red); background: var(--red-bg); }
 
   /* modal */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
@@ -175,7 +193,7 @@
 <!-- AUTH -->
 <div id="auth-screen">
   <div class="auth-box">
-    <h1>📚 Образовательная платформа</h1>
+    <h1>📚 Репетитор Онлайн</h1>
     <p>Персональные учебные пространства</p>
     <div class="auth-tabs">
       <button class="tab-btn active" onclick="setAuthTab('teacher')">Преподаватель</button>
@@ -198,7 +216,7 @@
 <div id="app">
   <div class="topbar">
     <div class="topbar-left">
-      <h2>📖 Learning Platform</h2>
+      <h2>📖 Мой Репетитор</h2>
       <span id="topbar-role" class="topbar-role role-teacher">Преподаватель</span>
     </div>
     <div style="display:flex;gap:8px;">
@@ -233,18 +251,43 @@
           <div class="github-info" id="github-info" style="display:none">
             🔔 GitHub не настроен. Данные хранятся локально. <a href="#" onclick="openGitHubModal();return false;" style="color:var(--orange);font-weight:600;">Настроить синхронизацию →</a>
           </div>
-          <div class="toolbar">
-            <button class="tool-btn" onclick="addBlock('heading')">📝 Заголовок</button>
-            <button class="tool-btn" onclick="addBlock('text')">📄 Текст</button>
-            <button class="tool-btn" onclick="addBlock('formula')">∑ Формула</button>
-            <button class="tool-btn" onclick="addBlock('image')">🖼 Изображение</button>
-            <button class="tool-btn" onclick="addBlock('video')">▶ Видео</button>
-            <button class="tool-btn" onclick="addBlock('quiz')">❓ Тест</button>
-            <button class="tool-btn" onclick="addBlock('callout')">💡 Заметка</button>
-            <button class="tool-btn" onclick="addBlock('divider')">— Разделитель</button>
-            <button class="tool-btn" onclick="addBlock('file')">📎 Файл</button>
+          
+          <!-- Вкладки -->
+          <div class="editor-tabs">
+            <button class="editor-tab active" onclick="switchEditorTab('blocks')">📚 Учебные блоки</button>
+            <button class="editor-tab" onclick="switchEditorTab('homework')">📋 Домашние задания</button>
           </div>
-          <div class="blocks-list" id="blocks-list"></div>
+          
+          <!-- Вкладка: Блоки -->
+          <div id="tab-blocks" class="tab-content active">
+            <div class="toolbar">
+              <button class="tool-btn" onclick="addBlock('heading')">📝 Заголовок</button>
+              <button class="tool-btn" onclick="addBlock('text')">📄 Текст</button>
+              <button class="tool-btn" onclick="addBlock('formula')">∑ Формула</button>
+              <button class="tool-btn" onclick="addBlock('image')">🖼 Изображение</button>
+              <button class="tool-btn" onclick="addBlock('video')">▶ Видео</button>
+              <button class="tool-btn" onclick="addBlock('audio')">🎵 Аудио</button>
+              <button class="tool-btn" onclick="addBlock('quiz')">❓ Тест</button>
+              <button class="tool-btn" onclick="addBlock('callout')">💡 Заметка</button>
+              <button class="tool-btn" onclick="addBlock('divider')">— Разделитель</button>
+              <button class="tool-btn" onclick="addBlock('file')">📎 Файл</button>
+            </div>
+            <div class="blocks-list" id="blocks-list"></div>
+          </div>
+          
+          <!-- Вкладка: Домашние задания -->
+          <div id="tab-homework" class="tab-content">
+            <div class="homework-form">
+              <h3 style="margin-bottom:12px">➕ Новое задание</h3>
+              <input type="text" id="hw-title" placeholder="Название задания">
+              <textarea id="hw-desc" rows="2" placeholder="Описание задания"></textarea>
+              <input type="date" id="hw-deadline" placeholder="Дедлайн">
+              <button class="btn-primary" style="margin-top:8px" onclick="addHomeworkToCurrentStudent()">➕ Добавить ДЗ</button>
+            </div>
+            <h3 style="margin:20px 0 12px">📋 Список заданий</h3>
+            <div id="homework-list"></div>
+          </div>
+          
         </div>
       </div>
     </div>
@@ -256,6 +299,7 @@
       <h1 id="sv-name">Добро пожаловать</h1>
       <p class="subtitle" id="sv-subtitle">Ваши учебные материалы</p>
       <div id="sv-blocks"></div>
+      <div id="sv-homework"></div>
     </div>
   </div>
 </div>
@@ -279,18 +323,9 @@
 // ============================================================
 // DATA LAYER
 // ============================================================
-const MASTER_PASS = 'admin123';
+const MASTER_PASS = 'Qwert';
 const DEMO_STUDENTS = [
-  { name: 'Анна Иванова', login: 'anna', password: 'study1', blocks: [
-    { id: 'b1', type: 'heading', data: { text: 'Введение в программирование', level: 'h2' } },
-    { id: 'b2', type: 'text', data: { text: 'Программирование — это процесс создания компьютерных программ с помощью языков программирования.' } },
-    { id: 'b3', type: 'quiz', data: { question: 'Что такое программирование?', options: ['Язык общения', 'Создание программ', 'Тип данных', 'Компьютерная игра'], correct: 1, hint: 'Это процесс написания кода' } },
-  ]},
-  { name: 'Михаил Петров', login: 'misha', password: 'math2', blocks: [
-    { id: 'c1', type: 'heading', data: { text: 'Основы алгебры', level: 'h2' } },
-    { id: 'c2', type: 'formula', data: { tex: 'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}' } },
-    { id: 'c3', type: 'callout', data: { text: 'Формула корней квадратного уравнения — одна из важнейших в алгебре!' } },
-  ]}
+  { name: 'Анна Иванова', login: 'anna', password: 'study1', blocks: [], homework: [] }
 ];
 
 function getData() {
@@ -369,7 +404,7 @@ function renderSidebar() {
   data.students.forEach(stu => {
     const div = document.createElement('div');
     div.className = 'student-item' + (currentEditLogin===stu.login ? ' active' : '');
-    div.innerHTML = `<div><div class="sname">${esc(stu.name)}</div><div class="slogin">@${esc(stu.login)}</div></div>
+    div.innerHTML = `<div><div class="sname">${esc(stu.name)}</div><div class="slogin">${esc(stu.login)}</div></div>
       <span class="del-btn" onclick="deleteStudent('${stu.login}',event)">✕</span>`;
     div.onclick = (e) => { if(!e.target.classList.contains('del-btn')) openEditor(stu.login); };
     list.appendChild(div);
@@ -395,7 +430,7 @@ function addStudent() {
   if (!name||!login||!password) { alert('Заполните все поля'); return; }
   const data = getData();
   if (data.students.find(s=>s.login===login)) { alert('Такой логин уже существует'); return; }
-  data.students.push({ name, login, password, blocks:[] });
+  data.students.push({ name, login, password, blocks: [], homework: [] });
   setData(data);
   document.getElementById('new-name').value='';
   document.getElementById('new-login').value='';
@@ -405,8 +440,19 @@ function addStudent() {
 }
 
 // ============================================================
-// EDITOR
+// EDITOR TABS
 // ============================================================
+function switchEditorTab(tab) {
+  document.querySelectorAll('.editor-tab').forEach((btn, i) => {
+    btn.classList.toggle('active', (i===0 && tab==='blocks') || (i===1 && tab==='homework'));
+  });
+  document.getElementById('tab-blocks').classList.toggle('active', tab==='blocks');
+  document.getElementById('tab-homework').classList.toggle('active', tab==='homework');
+  if (tab === 'homework' && currentEditLogin) {
+    renderHomeworkList();
+  }
+}
+
 function openEditor(login) {
   currentEditLogin = login;
   const data = getData();
@@ -415,7 +461,10 @@ function openEditor(login) {
   document.getElementById('editor-content').style.display='block';
   document.getElementById('editor-student-name').textContent = '📘 ' + stu.name;
   renderBlocks(stu.blocks);
+  renderHomeworkList();
   renderSidebar();
+  // Сбрасываем активную вкладку на "Блоки" при открытии
+  switchEditorTab('blocks');
 }
 
 function closeEditor() {
@@ -424,8 +473,73 @@ function closeEditor() {
   renderSidebar();
 }
 
+// ============================================================
+// HOMEWORK MANAGEMENT
+// ============================================================
+function renderHomeworkList() {
+  if (!currentEditLogin) return;
+  const data = getData();
+  const stu = data.students.find(s => s.login === currentEditLogin);
+  const container = document.getElementById('homework-list');
+  if (!container) return;
+  container.innerHTML = '';
+  if (stu.homework && stu.homework.length) {
+    stu.homework.forEach((hw, idx) => {
+      const hwDiv = document.createElement('div');
+      hwDiv.className = 'homework-item';
+      hwDiv.innerHTML = `
+        <div class="homework-item-info">
+          <div class="homework-item-title">${esc(hw.title)}</div>
+          <div class="homework-item-deadline">⏰ Дедлайн: ${hw.deadline || 'не указан'}</div>
+          <div class="homework-item-desc">${esc(hw.description || '')}</div>
+        </div>
+        <button class="del-hw-btn" onclick="deleteHomework(${idx})">✕</button>
+      `;
+      container.appendChild(hwDiv);
+    });
+  } else {
+    container.innerHTML = '<div style="color:var(--text3);text-align:center;padding:20px;">Нет домашних заданий</div>';
+  }
+}
+
+function addHomeworkToCurrentStudent() {
+  if (!currentEditLogin) return;
+  const title = document.getElementById('hw-title').value.trim();
+  const description = document.getElementById('hw-desc').value.trim();
+  const deadline = document.getElementById('hw-deadline').value;
+  if (!title) { alert('Введите название задания'); return; }
+  
+  const data = getData();
+  const stu = data.students.find(s => s.login === currentEditLogin);
+  if (!stu.homework) stu.homework = [];
+  stu.homework.push({ title, description, deadline, done: false });
+  setData(data);
+  
+  // Очищаем форму
+  document.getElementById('hw-title').value = '';
+  document.getElementById('hw-desc').value = '';
+  document.getElementById('hw-deadline').value = '';
+  
+  renderHomeworkList();
+}
+
+function deleteHomework(idx) {
+  if (!confirm('Удалить это задание?')) return;
+  const data = getData();
+  const stu = data.students.find(s => s.login === currentEditLogin);
+  if (stu.homework && stu.homework[idx]) {
+    stu.homework.splice(idx, 1);
+    setData(data);
+    renderHomeworkList();
+  }
+}
+
+// ============================================================
+// BLOCKS EDITOR
+// ============================================================
 function renderBlocks(blocks) {
   const list = document.getElementById('blocks-list');
+  if (!list) return;
   list.innerHTML = '';
   blocks.forEach((block,idx) => {
     list.appendChild(createBlockEl(block,idx,blocks.length));
@@ -437,7 +551,7 @@ function createBlockEl(block,idx,total) {
   const div = document.createElement('div');
   div.className = 'block';
   div.dataset.id = block.id;
-  const typeNames = {heading:'Заголовок',text:'Текст',formula:'Формула',image:'Изображение',video:'Видео',quiz:'Тест',callout:'Заметка',divider:'Разделитель',file:'Файл'};
+  const typeNames = {heading:'Заголовок',text:'Текст',formula:'Формула',image:'Изображение',video:'Видео',audio:'Аудио',quiz:'Тест',callout:'Заметка',divider:'Разделитель',file:'Файл'};
   let content = '';
   switch(block.type) {
     case 'heading':
@@ -477,6 +591,15 @@ function createBlockEl(block,idx,total) {
         <input type="text" value="${esc(block.data.url||'')}" placeholder="https://youtube.com/watch?v=..." oninput="updateBlock('${block.id}','url',this.value)">
         <label style="margin-top:8px;">Описание</label>
         <input type="text" value="${esc(block.data.caption||'')}" placeholder="Описание видео" oninput="updateBlock('${block.id}','caption',this.value)">
+      </div>`;
+      break;
+    case 'audio':
+      content = `<div class="block-content">
+        <label>Ссылка на аудио (MP3)</label>
+        <input type="text" value="${esc(block.data.url||'')}" placeholder="https://example.com/audio.mp3" oninput="updateBlock('${block.id}','url',this.value)">
+        <label style="margin-top:8px;">Описание</label>
+        <input type="text" value="${esc(block.data.caption||'')}" placeholder="Описание аудио" oninput="updateBlock('${block.id}','caption',this.value)">
+        ${block.data.url ? `<audio controls src="${block.data.url}" style="margin-top:10px; width:100%"></audio>` : ''}
       </div>`;
       break;
     case 'quiz':
@@ -536,6 +659,7 @@ function addBlock(type) {
     formula: { tex:'' },
     image: { url:'', caption:'' },
     video: { url:'', caption:'' },
+    audio: { url:'', caption:'' },
     quiz: { question:'', options:['','','',''], correct:0, hint:'' },
     callout: { text:'' },
     divider: {},
@@ -544,7 +668,7 @@ function addBlock(type) {
   stu.blocks.push({ id, type, data: defaults[type] || {} });
   setData(data);
   renderBlocks(stu.blocks);
-  setTimeout(() => { const bl = document.getElementById('blocks-list'); if(bl.lastChild) bl.lastChild.scrollIntoView({behavior:'smooth'}); }, 50);
+  setTimeout(() => { const bl = document.getElementById('blocks-list'); if(bl && bl.lastChild) bl.lastChild.scrollIntoView({behavior:'smooth'}); }, 50);
 }
 
 function removeBlock(id) {
@@ -645,17 +769,107 @@ function saveContent() {
 }
 
 // ============================================================
-// STUDENT VIEW
+// STUDENT VIEW (с домашними заданиями и статистикой тестов)
 // ============================================================
+let quizSelections = {};
+let quizAttempts = JSON.parse(localStorage.getItem('quiz_attempts') || '{}');
+
+function saveQuizAttempt(blockId, studentLogin, correct) {
+  if (!quizAttempts[studentLogin]) quizAttempts[studentLogin] = {};
+  if (!quizAttempts[studentLogin][blockId]) quizAttempts[studentLogin][blockId] = [];
+  quizAttempts[studentLogin][blockId].push({ date: new Date().toISOString(), correct });
+  localStorage.setItem('quiz_attempts', JSON.stringify(quizAttempts));
+}
+
+function getQuizStats(studentLogin, blockId) {
+  const attempts = quizAttempts[studentLogin]?.[blockId] || [];
+  const total = attempts.length;
+  const correctCount = attempts.filter(a => a.correct).length;
+  const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+  return { total, correctCount, percent };
+}
+
+function selectQuizAnswer(qid, idx) {
+  document.querySelectorAll(`[id^="${qid}-opt-"]`).forEach(el=>el.classList.remove('selected'));
+  document.getElementById(`${qid}-opt-${idx}`)?.classList.add('selected');
+  quizSelections[qid] = idx;
+}
+
+function checkQuizAnswer(qid, correct, hint, blockId, studentLogin) {
+  const sel = quizSelections[qid];
+  const res = document.getElementById(`${qid}-result`);
+  if (sel===undefined) { res.textContent='Выберите вариант ответа'; res.className='quiz-result'; return; }
+  
+  const isCorrect = (sel === correct);
+  saveQuizAttempt(blockId, studentLogin, isCorrect);
+  
+  document.querySelectorAll(`[id^="${qid}-opt-"]`).forEach((el,i)=>{
+    el.classList.remove('selected','correct','wrong');
+    if(i===correct) el.classList.add('correct');
+    else if(i===sel && i!==correct) el.classList.add('wrong');
+  });
+  
+  if (isCorrect) {
+    res.textContent = '✓ Правильно! ' + (hint ? hint : 'Отлично!');
+    res.className = 'quiz-result ok';
+  } else {
+    res.textContent = '✗ Неправильно. ' + (hint ? 'Подсказка: ' + hint : 'Попробуйте ещё раз');
+    res.className = 'quiz-result fail';
+  }
+}
+
+function toggleHomeworkDone(login, idx, checked) {
+  const data = getData();
+  const stu = data.students.find(s => s.login === login);
+  if (stu && stu.homework && stu.homework[idx]) {
+    stu.homework[idx].done = checked;
+    setData(data);
+    renderStudentView(); // обновляем отображение
+  }
+}
+
 function renderStudentView() {
   const stu = currentStudent;
   document.getElementById('sv-name').textContent = stu.name;
   document.getElementById('sv-subtitle').textContent = 'Ваши учебные материалы';
   const container = document.getElementById('sv-blocks');
   container.innerHTML = '';
+  
   (stu.blocks||[]).forEach(block => {
-    container.appendChild(createViewBlock(block));
+    container.appendChild(createViewBlock(block, stu.login));
   });
+  
+  // Отрисовка домашних заданий
+  const hwContainer = document.getElementById('sv-homework');
+  hwContainer.innerHTML = '';
+  if (stu.homework && stu.homework.length) {
+    const hwDiv = document.createElement('div');
+    hwDiv.className = 'view-block';
+    hwDiv.innerHTML = `<h3>📋 Домашние задания</h3><div id="hw-list"></div>`;
+    hwContainer.appendChild(hwDiv);
+    const hwList = hwDiv.querySelector('#hw-list');
+    stu.homework.forEach((hw, idx) => {
+      const isOverdue = hw.deadline && new Date(hw.deadline) < new Date() && !hw.done;
+      const hwItem = document.createElement('div');
+      hwItem.className = `quiz-card ${isOverdue ? 'overdue' : ''}`;
+      hwItem.style.marginBottom = '12px';
+      hwItem.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>${esc(hw.title)}</strong>
+          <span style="font-size:0.8rem; color:${isOverdue ? '#ef4444' : '#059669'}">
+            ⏰ ${hw.deadline || 'без дедлайна'}
+          </span>
+        </div>
+        <p style="margin:8px 0">${esc(hw.description || '')}</p>
+        <label style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+          <input type="checkbox" ${hw.done ? 'checked' : ''} onchange="toggleHomeworkDone('${stu.login}', ${idx}, this.checked)">
+          Выполнено
+        </label>
+      `;
+      hwList.appendChild(hwItem);
+    });
+  }
+  
   if (window._katexReady || window.katex) {
     setTimeout(()=>{
       if(window.renderMathInElement) renderMathInElement(container,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
@@ -669,7 +883,7 @@ function renderStudentView() {
   } else setTimeout(renderStudentView, 500);
 }
 
-function createViewBlock(block) {
+function createViewBlock(block, studentLogin) {
   const div = document.createElement('div');
   div.className = 'view-block';
   switch(block.type) {
@@ -696,15 +910,23 @@ function createViewBlock(block) {
           ${block.data.caption?`<p class="img-caption">${esc(block.data.caption)}</p>`:''}`;
       }
       break;
+    case 'audio':
+      if (block.data.url) {
+        div.innerHTML = `<audio controls src="${block.data.url}" style="width:100%"></audio>
+          ${block.data.caption ? `<p class="img-caption">${esc(block.data.caption)}</p>` : ''}`;
+      }
+      break;
     case 'quiz':
       const qid = 'quiz-' + block.id;
       const opts = block.data.options||[];
       let optsHtml = opts.map((o,i)=>`<div class="quiz-opt" id="${qid}-opt-${i}" onclick="selectQuizAnswer('${qid}',${i})">${esc(o||'Вариант '+(i+1))}</div>`).join('');
+      const stats = getQuizStats(studentLogin, block.id);
       div.innerHTML = `<div class="quiz-card" id="${qid}">
         <div class="question">${esc(block.data.question||'Вопрос')}</div>
         ${optsHtml}
-        <button class="quiz-check-btn" onclick="checkQuizAnswer('${qid}',${block.data.correct||0},'${esc(block.data.hint||'')}')">Проверить</button>
+        <button class="quiz-check-btn" onclick="checkQuizAnswer('${qid}',${block.data.correct||0},'${esc(block.data.hint||'')}','${block.id}','${studentLogin}')">Проверить</button>
         <div class="quiz-result" id="${qid}-result"></div>
+        ${stats.total > 0 ? `<div class="stats-block">📊 Статистика: ${stats.total} попыток, ${stats.percent}% верных ответов</div>` : ''}
       </div>`;
       break;
     case 'callout':
@@ -721,30 +943,6 @@ function createViewBlock(block) {
       break;
   }
   return div;
-}
-
-let quizSelections = {};
-function selectQuizAnswer(qid, idx) {
-  document.querySelectorAll(`[id^="${qid}-opt-"]`).forEach(el=>el.classList.remove('selected'));
-  document.getElementById(`${qid}-opt-${idx}`)?.classList.add('selected');
-  quizSelections[qid] = idx;
-}
-function checkQuizAnswer(qid, correct, hint) {
-  const sel = quizSelections[qid];
-  const res = document.getElementById(`${qid}-result`);
-  if (sel===undefined) { res.textContent='Выберите вариант ответа'; res.className='quiz-result'; return; }
-  document.querySelectorAll(`[id^="${qid}-opt-"]`).forEach((el,i)=>{
-    el.classList.remove('selected','correct','wrong');
-    if(i===correct) el.classList.add('correct');
-    else if(i===sel && i!==correct) el.classList.add('wrong');
-  });
-  if (sel===correct) {
-    res.textContent = '✓ Правильно! ' + (hint ? hint : 'Отлично!');
-    res.className = 'quiz-result ok';
-  } else {
-    res.textContent = '✗ Неправильно. ' + (hint ? 'Подсказка: ' + hint : 'Попробуйте ещё раз');
-    res.className = 'quiz-result fail';
-  }
 }
 
 // ============================================================
