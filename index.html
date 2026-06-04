@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Образовательная платформа — Личные кабинеты</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="window._katexReady=true"></script>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --bg2: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text2: #64748b;
+    --text3: #94a3b8;
+    --accent: #6366f1;
+    --accent-bg: #eef2ff;
+    --green: #10b981;
+    --green-bg: #ecfdf5;
+    --red: #ef4444;
+    --red-bg: #fef2f2;
+    --yellow-bg: #fffbeb;
+    --yellow: #d97706;
+    --orange: #f97316;
+    --orange-bg: #fff7ed;
+    --shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  input, textarea, select, button { font-family: inherit; }
+
+  /* ---------- AUTH SCREEN ---------- */
+  #auth-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+  .auth-box { background: var(--bg2); border-radius: 24px; padding: 2.5rem; width: 100%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+  .auth-box h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .auth-box p { font-size: 0.85rem; color: var(--text2); margin-bottom: 1.5rem; }
+  .auth-tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; background: var(--bg); padding: 4px; border-radius: 12px; }
+  .tab-btn { flex: 1; padding: 8px; border: none; background: transparent; border-radius: 8px; font-size: 0.85rem; cursor: pointer; color: var(--text2); transition: all 0.2s; }
+  .tab-btn.active { background: var(--accent); color: white; box-shadow: 0 2px 4px rgba(99,102,241,0.2); }
+  .field { margin-bottom: 1rem; }
+  .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text2); margin-bottom: 5px; }
+  .field input, .field select { width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: 10px; font-size: 0.9rem; background: var(--bg2); color: var(--text); transition: all 0.2s; }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+  .btn-primary { width: 100%; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .error-msg { color: var(--red); font-size: 0.82rem; margin-top: 0.75rem; text-align: center; }
+
+  /* ---------- MAIN LAYOUT ---------- */
+  #app { display: none; min-height: 100vh; }
+  .topbar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .topbar h2 { font-size: 1rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .topbar-role { font-size: 0.75rem; padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+  .role-tutor { background: var(--accent-bg); color: var(--accent); }
+  .role-student { background: var(--green-bg); color: var(--green); }
+  .btn-sm { padding: 6px 14px; border: 1px solid var(--border); background: transparent; border-radius: 8px; font-size: 0.82rem; cursor: pointer; color: var(--text2); transition: all 0.2s; }
+  .btn-sm:hover { background: var(--bg); border-color: var(--accent); }
+  .btn-danger-sm { border-color: #fecaca; color: var(--red); }
+  .btn-danger-sm:hover { background: var(--red-bg); }
+
+  /* ---------- TUTOR PANEL ---------- */
+  #tutor-panel { display: none; }
+  .tutor-layout { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 60px); }
+  .sidebar { background: var(--bg2); border-right: 1px solid var(--border); padding: 1.5rem; overflow-y: auto; }
+  .sidebar h3 { font-size: 0.7rem; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .student-item { padding: 12px; border-radius: 10px; cursor: pointer; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; border: 1px solid transparent; transition: all 0.2s; background: var(--bg); }
+  .student-item:hover { background: var(--bg2); border-color: var(--border); transform: translateX(4px); }
+  .student-item.active { background: var(--accent-bg); border-color: var(--accent); }
+  .student-item .sname { font-size: 0.875rem; font-weight: 600; color: var(--text); }
+  .student-item .slogin { font-size: 0.7rem; color: var(--text3); margin-top: 2px; }
+  .del-btn { font-size: 0.75rem; color: var(--text3); cursor: pointer; padding: 2px 6px; border-radius: 6px; opacity: 0; transition: opacity 0.2s; }
+  .student-item:hover .del-btn { opacity: 1; }
+  .del-btn:hover { background: var(--red-bg); color: var(--red); }
+  .add-student-form { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .add-student-form input { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem; margin-bottom: 8px; background: var(--bg2); color: var(--text); }
+  .add-student-form input:focus { outline: none; border-color: var(--accent); }
+  .btn-add { width: 100%; padding: 10px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+
+  /* ---------- EDITOR ---------- */
+  .editor-area { padding: 2rem; background: var(--bg); overflow-y: auto; }
+  .editor-empty { display: flex; align-items: center; justify-content: center; height: 400px; color: var(--text3); font-size: 0.9rem; }
+  .editor-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .editor-header h2 { font-size: 1.25rem; font-weight: 700; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+  .tool-btn { padding: 6px 14px; border: 1px solid var(--border); background: var(--bg2); border-radius: 20px; font-size: 0.8rem; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-weight: 500; }
+  .tool-btn:hover { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-2px); }
+  .blocks-list { display: flex; flex-direction: column; gap: 16px; }
+  
+  /* BLOCKS */
+  .block { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; transition: all 0.2s; overflow: hidden; }
+  .block:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-color: var(--accent); }
+  .block-handle { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .block-type-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); background: var(--accent-bg); padding: 2px 8px; border-radius: 12px; }
+  .block-actions { display: flex; gap: 6px; }
+  .bact-btn { font-size: 0.75rem; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: var(--bg2); color: var(--text2); transition: all 0.2s; }
+  .bact-btn:hover { background: var(--bg); }
+  .bact-btn.remove { color: var(--red); border-color: #fecaca; }
+  .bact-btn.remove:hover { background: var(--red-bg); }
+  .block-content { padding: 16px; }
+  .block-content textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; resize: vertical; min-height: 80px; background: var(--bg2); color: var(--text); }
+  .block-content textarea:focus { outline: none; border-color: var(--accent); }
+  .block-content input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; background: var(--bg2); color: var(--text); }
+  .block-content input:focus { outline: none; border-color: var(--accent); }
+  .block-content label { font-size: 0.75rem; color: var(--text2); display: block; margin-bottom: 6px; font-weight: 600; }
+  .formula-preview { margin-top: 10px; padding: 12px; background: var(--bg); border-radius: 10px; font-size: 1rem; overflow-x: auto; border-left: 3px solid var(--accent); }
+  .img-preview { max-width: 100%; max-height: 200px; border-radius: 10px; margin-top: 10px; display: block; }
+  .quiz-options { margin-top: 10px; }
+  .quiz-option-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .quiz-option-row input[type=text] { flex: 1; }
+  .quiz-option-row input[type=radio] { cursor: pointer; width: 20px; height: 20px; }
+  .quiz-option-row .rm-opt { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 1.2rem; padding: 0 6px; }
+  .add-opt-btn { font-size: 0.8rem; color: var(--accent); cursor: pointer; border: none; background: none; padding: 6px 0; font-weight: 600; }
+  .save-btn { padding: 10px 24px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
+  .save-btn:hover { transform: translateY(-2px); }
+  .saved-notice { font-size: 0.8rem; color: var(--green); margin-left: 10px; opacity: 0; transition: opacity 0.3s; }
+  .saved-notice.show { opacity: 1; }
+  .github-info { background: var(--orange-bg); border: 1px solid #fed7aa; border-radius: 10px; padding: 12px 16px; font-size: 0.8rem; color: var(--orange); margin-bottom: 1rem; }
+  .move-btn { font-size: 0.75rem; padding: 3px 8px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: var(--bg2); color: var(--text3); }
+
+  /* ---------- STUDENT VIEW ---------- */
+  #student-panel { display: none; }
+  .student-view { max-width: 900px; margin: 0 auto; padding: 2rem; }
+  .student-view h1 { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.25rem; }
+  .student-view .subtitle { color: var(--text3); font-size: 0.9rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem; }
+  .view-block { margin-bottom: 2rem; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .view-block h1 { font-size: 2rem; margin-bottom: 1rem; }
+  .view-block h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .view-block h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .view-block p { font-size: 1rem; line-height: 1.7; color: var(--text); }
+  .view-block img { max-width: 100%; border-radius: 12px; box-shadow: var(--shadow); }
+  .view-block .img-caption { font-size: 0.8rem; color: var(--text3); margin-top: 8px; text-align: center; }
+  .view-block .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  .view-block .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .view-block .formula-display { padding: 16px 20px; background: var(--bg2); border-radius: 12px; overflow-x: auto; font-size: 1.1rem; border-left: 4px solid var(--accent); box-shadow: var(--shadow); }
+  .quiz-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+  .quiz-card .question { font-weight: 700; font-size: 1rem; margin-bottom: 16px; color: var(--text); }
+  .quiz-opt { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2px solid var(--border); border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+  .quiz-opt:hover { background: var(--bg); border-color: var(--accent); }
+  .quiz-opt.correct { background: var(--green-bg); border-color: #6ee7b7; color: var(--green); }
+  .quiz-opt.wrong { background: var(--red-bg); border-color: #fca5a5; color: var(--red); }
+  .quiz-opt.selected { border-color: var(--accent); background: var(--accent-bg); transform: scale(1.02); }
+  .quiz-check-btn { margin-top: 12px; padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .quiz-check-btn:hover { background: #5b21b6; transform: translateY(-2px); }
+  .quiz-result { margin-top: 12px; font-size: 0.85rem; font-weight: 600; padding: 8px 12px; border-radius: 8px; }
+  .quiz-result.ok { background: var(--green-bg); color: var(--green); }
+  .quiz-result.fail { background: var(--red-bg); color: var(--red); }
+  .file-download-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; background: var(--bg2); border: 2px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 600; transition: all 0.2s; }
+  .file-download-btn:hover { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-2px); }
+  .divider-block { border: none; border-top: 2px dashed var(--border); margin: 1rem 0; }
+  .callout-block { padding: 16px 20px; border-left: 4px solid var(--accent); background: var(--accent-bg); border-radius: 12px; font-size: 0.95rem; line-height: 1.6; }
+
+  /* modal */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+  .modal { background: var(--bg2); border-radius: 20px; padding: 2rem; width: 100%; max-width: 460px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+  .modal h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.5rem; }
+
+  @media (max-width: 768px) {
+    .tutor-layout { grid-template-columns: 1fr; }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 300px; }
+    .topbar { padding: 0 1rem; }
+    .editor-area { padding: 1rem; }
+    .toolbar { gap: 6px; }
+    .tool-btn { padding: 4px 10px; font-size: 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-box">
+    <h1>📚 Образовательная платформа</h1>
+    <p>Персональные учебные пространства</p>
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="setAuthTab('teacher')">Преподаватель</button>
+      <button class="tab-btn" onclick="setAuthTab('student')">Ученик</button>
+    </div>
+    <div id="tab-teacher">
+      <div class="field"><label>Мастер-пароль</label><input type="password" id="teacher-pass" placeholder="Ваш пароль" onkeydown="if(event.key==='Enter')loginTeacher()"></div>
+      <button class="btn-primary" onclick="loginTeacher()">Войти как преподаватель</button>
+    </div>
+    <div id="tab-student" style="display:none">
+      <div class="field"><label>Логин ученика</label><input type="text" id="student-login" placeholder="Ваш логин"></div>
+      <div class="field"><label>Пароль</label><input type="password" id="student-pass" placeholder="Пароль"></div>
+      <button class="btn-primary" onclick="loginStudent()">Войти</button>
+    </div>
+    <div id="auth-error" class="error-msg"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2>📖 Learning Platform</h2>
+      <span id="topbar-role" class="topbar-role role-teacher">Преподаватель</span>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-sm" id="btn-github-settings" onclick="openGitHubModal()">⚙ Синхронизация</button>
+      <button class="btn-sm btn-danger-sm" onclick="logout()">Выйти</button>
+    </div>
+  </div>
+
+  <!-- TEACHER PANEL -->
+  <div id="teacher-panel">
+    <div class="tutor-layout">
+      <div class="sidebar">
+        <h3>👥 Мои ученики</h3>
+        <div id="students-list"></div>
+        <div class="add-student-form">
+          <input type="text" id="new-name" placeholder="Имя ученика">
+          <input type="text" id="new-login" placeholder="Логин">
+          <input type="password" id="new-password" placeholder="Пароль">
+          <button class="btn-add" onclick="addStudent()">+ Добавить ученика</button>
+        </div>
+      </div>
+      <div class="editor-area" id="editor-area">
+        <div class="editor-empty" id="editor-empty">✨ Выберите ученика для создания учебных материалов</div>
+        <div id="editor-content" style="display:none">
+          <div class="editor-header">
+            <h2 id="editor-student-name">📘 Материалы ученика</h2>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="save-btn" onclick="saveContent()">💾 Сохранить всё</button>
+              <span class="saved-notice" id="saved-notice">Сохранено!</span>
+            </div>
+          </div>
+          <div class="github-info" id="github-info" style="display:none">
+            🔔 GitHub не настроен. Данные хранятся локально. <a href="#" onclick="openGitHubModal();return false;" style="color:var(--orange);font-weight:600;">Настроить синхронизацию →</a>
+          </div>
+          <div class="toolbar">
+            <button class="tool-btn" onclick="addBlock('heading')">📝 Заголовок</button>
+            <button class="tool-btn" onclick="addBlock('text')">📄 Текст</button>
+            <button class="tool-btn" onclick="addBlock('formula')">∑ Формула</button>
+            <button class="tool-btn" onclick="addBlock('image')">🖼 Изображение</button>
+            <button class="tool-btn" onclick="addBlock('video')">▶ Видео</button>
+            <button class="tool-btn" onclick="addBlock('quiz')">❓ Тест</button>
+            <button class="tool-btn" onclick="addBlock('callout')">💡 Заметка</button>
+            <button class="tool-btn" onclick="addBlock('divider')">— Разделитель</button>
+            <button class="tool-btn" onclick="addBlock('file')">📎 Файл</button>
+          </div>
+          <div class="blocks-list" id="blocks-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT PANEL -->
+  <div id="student-panel">
+    <div class="student-view">
+      <h1 id="sv-name">Добро пожаловать</h1>
+      <p class="subtitle" id="sv-subtitle">Ваши учебные материалы</p>
+      <div id="sv-blocks"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GitHub Modal -->
+<div id="github-modal" style="display:none" class="modal-overlay">
+  <div class="modal">
+    <h3>⚙ GitHub синхронизация</h3>
+    <p style="font-size:0.85rem;color:var(--text2);margin-bottom:1rem;">Настройте GitHub для автоматического сохранения данных в облаке.</p>
+    <div class="field"><label>GitHub Username</label><input type="text" id="gh-user" placeholder="username"></div>
+    <div class="field"><label>Репозиторий</label><input type="text" id="gh-repo" placeholder="my-platform-data"></div>
+    <div class="field"><label>Personal Access Token</label><input type="password" id="gh-token" placeholder="ghp_..."></div>
+    <div class="modal-actions">
+      <button class="btn-sm" onclick="document.getElementById('github-modal').style.display='none'">Отмена</button>
+      <button class="btn-primary" style="width:auto;padding:8px 24px;" onclick="saveGitHubConfig()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA LAYER
+// ============================================================
+const MASTER_PASS = 'admin123';
+const DEMO_STUDENTS = [
+  { name: 'Анна Иванова', login: 'anna', password: 'study1', blocks: [
+    { id: 'b1', type: 'heading', data: { text: 'Введение в программирование', level: 'h2' } },
+    { id: 'b2', type: 'text', data: { text: 'Программирование — это процесс создания компьютерных программ с помощью языков программирования.' } },
+    { id: 'b3', type: 'quiz', data: { question: 'Что такое программирование?', options: ['Язык общения', 'Создание программ', 'Тип данных', 'Компьютерная игра'], correct: 1, hint: 'Это процесс написания кода' } },
+  ]},
+  { name: 'Михаил Петров', login: 'misha', password: 'math2', blocks: [
+    { id: 'c1', type: 'heading', data: { text: 'Основы алгебры', level: 'h2' } },
+    { id: 'c2', type: 'formula', data: { tex: 'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}' } },
+    { id: 'c3', type: 'callout', data: { text: 'Формула корней квадратного уравнения — одна из важнейших в алгебре!' } },
+  ]}
+];
+
+function getData() {
+  const d = localStorage.getItem('platform_data');
+  if (d) return JSON.parse(d);
+  const init = { students: DEMO_STUDENTS };
+  localStorage.setItem('platform_data', JSON.stringify(init));
+  return init;
+}
+function setData(d) { localStorage.setItem('platform_data', JSON.stringify(d)); }
+function getGH() { const d = localStorage.getItem('gh_config'); return d ? JSON.parse(d) : null; }
+function setGH(cfg) { localStorage.setItem('gh_config', JSON.stringify(cfg)); }
+
+// ============================================================
+// AUTH
+// ============================================================
+let currentRole = null, currentStudent = null, currentEditLogin = null;
+
+function setAuthTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', (i===0 && tab==='teacher') || (i===1 && tab==='student')));
+  document.getElementById('tab-teacher').style.display = tab==='teacher' ? 'block' : 'none';
+  document.getElementById('tab-student').style.display = tab==='student' ? 'block' : 'none';
+  document.getElementById('auth-error').textContent = '';
+}
+
+function loginTeacher() {
+  const pass = document.getElementById('teacher-pass').value;
+  if (pass !== MASTER_PASS) { document.getElementById('auth-error').textContent='❌ Неверный пароль'; return; }
+  currentRole = 'teacher';
+  document.getElementById('topbar-role').textContent = '👨‍🏫 Преподаватель';
+  document.getElementById('topbar-role').className = 'topbar-role role-tutor';
+  document.getElementById('btn-github-settings').style.display = '';
+  showApp('teacher');
+}
+
+function loginStudent() {
+  const login = document.getElementById('student-login').value.trim().toLowerCase();
+  const pass = document.getElementById('student-pass').value;
+  const data = getData();
+  const stu = data.students.find(s => s.login === login && s.password === pass);
+  if (!stu) { document.getElementById('auth-error').textContent='❌ Неверный логин или пароль'; return; }
+  currentRole = 'student';
+  currentStudent = stu;
+  document.getElementById('topbar-role').textContent = '👩‍🎓 ' + stu.name;
+  document.getElementById('topbar-role').className = 'topbar-role role-student';
+  document.getElementById('btn-github-settings').style.display = 'none';
+  showApp('student');
+}
+
+function showApp(role) {
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('teacher-panel').style.display = role==='teacher' ? 'block' : 'none';
+  document.getElementById('student-panel').style.display = role==='student' ? 'block' : 'none';
+  if (role==='teacher') renderSidebar();
+  else renderStudentView();
+}
+
+function logout() {
+  currentRole=null; currentStudent=null; currentEditLogin=null;
+  document.getElementById('auth-screen').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('teacher-pass').value='';
+  document.getElementById('student-login').value='';
+  document.getElementById('student-pass').value='';
+  document.getElementById('auth-error').textContent='';
+}
+
+// ============================================================
+// TEACHER SIDEBAR
+// ============================================================
+function renderSidebar() {
+  const data = getData();
+  const list = document.getElementById('students-list');
+  list.innerHTML = '';
+  data.students.forEach(stu => {
+    const div = document.createElement('div');
+    div.className = 'student-item' + (currentEditLogin===stu.login ? ' active' : '');
+    div.innerHTML = `<div><div class="sname">${esc(stu.name)}</div><div class="slogin">@${esc(stu.login)}</div></div>
+      <span class="del-btn" onclick="deleteStudent('${stu.login}',event)">✕</span>`;
+    div.onclick = (e) => { if(!e.target.classList.contains('del-btn')) openEditor(stu.login); };
+    list.appendChild(div);
+  });
+  const gh = getGH();
+  document.getElementById('github-info').style.display = gh ? 'none' : 'block';
+}
+
+function deleteStudent(login, e) {
+  e.stopPropagation();
+  if (!confirm('Удалить ученика и все материалы?')) return;
+  const data = getData();
+  data.students = data.students.filter(s => s.login !== login);
+  setData(data);
+  if (currentEditLogin === login) { currentEditLogin=null; closeEditor(); }
+  renderSidebar();
+}
+
+function addStudent() {
+  const name = document.getElementById('new-name').value.trim();
+  const login = document.getElementById('new-login').value.trim().toLowerCase();
+  const password = document.getElementById('new-password').value.trim();
+  if (!name||!login||!password) { alert('Заполните все поля'); return; }
+  const data = getData();
+  if (data.students.find(s=>s.login===login)) { alert('Такой логин уже существует'); return; }
+  data.students.push({ name, login, password, blocks:[] });
+  setData(data);
+  document.getElementById('new-name').value='';
+  document.getElementById('new-login').value='';
+  document.getElementById('new-password').value='';
+  renderSidebar();
+  openEditor(login);
+}
+
+// ============================================================
+// EDITOR
+// ============================================================
+function openEditor(login) {
+  currentEditLogin = login;
+  const data = getData();
+  const stu = data.students.find(s=>s.login===login);
+  document.getElementById('editor-empty').style.display='none';
+  document.getElementById('editor-content').style.display='block';
+  document.getElementById('editor-student-name').textContent = '📘 ' + stu.name;
+  renderBlocks(stu.blocks);
+  renderSidebar();
+}
+
+function closeEditor() {
+  document.getElementById('editor-empty').style.display='flex';
+  document.getElementById('editor-content').style.display='none';
+  renderSidebar();
+}
+
+function renderBlocks(blocks) {
+  const list = document.getElementById('blocks-list');
+  list.innerHTML = '';
+  blocks.forEach((block,idx) => {
+    list.appendChild(createBlockEl(block,idx,blocks.length));
+  });
+  renderAllFormulas();
+}
+
+function createBlockEl(block,idx,total) {
+  const div = document.createElement('div');
+  div.className = 'block';
+  div.dataset.id = block.id;
+  const typeNames = {heading:'Заголовок',text:'Текст',formula:'Формула',image:'Изображение',video:'Видео',quiz:'Тест',callout:'Заметка',divider:'Разделитель',file:'Файл'};
+  let content = '';
+  switch(block.type) {
+    case 'heading':
+      content = `<div class="block-content">
+        <label>Уровень заголовка</label>
+        <select onchange="updateBlock('${block.id}','level',this.value)" style="margin-bottom:10px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text)">
+          <option value="h1"${block.data.level==='h1'?' selected':''}>H1 — Главный</option>
+          <option value="h2"${block.data.level==='h2'?' selected':''}>H2 — Раздел</option>
+          <option value="h3"${block.data.level==='h3'?' selected':''}>H3 — Подраздел</option>
+        </select>
+        <input type="text" value="${esc(block.data.text||'')}" placeholder="Текст заголовка" oninput="updateBlock('${block.id}','text',this.value)">
+      </div>`;
+      break;
+    case 'text':
+      content = `<div class="block-content"><textarea placeholder="Введите текст..." oninput="updateBlock('${block.id}','text',this.value)">${esc(block.data.text||'')}</textarea></div>`;
+      break;
+    case 'formula':
+      content = `<div class="block-content">
+        <label>LaTeX формула</label>
+        <input type="text" value="${esc(block.data.tex||'')}" placeholder="Например: E = mc^2" oninput="updateBlock('${block.id}','tex',this.value);renderFormula(this,this.nextElementSibling)">
+        <div class="formula-preview" id="fp-${block.id}"></div>
+      </div>`;
+      break;
+    case 'image':
+      content = `<div class="block-content">
+        <label>URL изображения</label>
+        <input type="text" value="${esc(block.data.url||'')}" placeholder="https://example.com/image.jpg" oninput="updateBlock('${block.id}','url',this.value)">
+        <div style="margin-top:8px;"><label style="cursor:pointer;color:var(--accent);font-size:0.8rem;">📁 Загрузить файл <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,'${block.id}')"></label></div>
+        ${block.data.url?`<img src="${block.data.url}" class="img-preview" onerror="this.style.display='none'">`: ''}
+        <label style="margin-top:8px;">Подпись</label>
+        <input type="text" value="${esc(block.data.caption||'')}" placeholder="Подпись к изображению" oninput="updateBlock('${block.id}','caption',this.value)">
+      </div>`;
+      break;
+    case 'video':
+      content = `<div class="block-content">
+        <label>Ссылка на видео (YouTube)</label>
+        <input type="text" value="${esc(block.data.url||'')}" placeholder="https://youtube.com/watch?v=..." oninput="updateBlock('${block.id}','url',this.value)">
+        <label style="margin-top:8px;">Описание</label>
+        <input type="text" value="${esc(block.data.caption||'')}" placeholder="Описание видео" oninput="updateBlock('${block.id}','caption',this.value)">
+      </div>`;
+      break;
+    case 'quiz':
+      const opts = block.data.options || ['','','',''];
+      const correct = block.data.correct || 0;
+      let optsHtml = opts.map((opt,oi) => `
+        <div class="quiz-option-row">
+          <input type="radio" name="qc-${block.id}" ${oi===correct?'checked':''} onchange="updateBlock('${block.id}','correct',${oi})" title="Правильный ответ">
+          <input type="text" value="${esc(opt)}" placeholder="Вариант ${oi+1}" oninput="updateOption('${block.id}',${oi},this.value)">
+          ${opts.length>2?`<button class="rm-opt" onclick="removeOption('${block.id}',${oi})">✕</button>`:''}
+        </div>`).join('');
+      content = `<div class="block-content">
+        <label>Вопрос теста</label>
+        <input type="text" value="${esc(block.data.question||'')}" placeholder="Задайте вопрос..." oninput="updateBlock('${block.id}','question',this.value)">
+        <label style="margin-top:10px;">Варианты ответов (🔘 = правильный)</label>
+        <div class="quiz-options" id="qopts-${block.id}">${optsHtml}</div>
+        <button class="add-opt-btn" onclick="addOption('${block.id}')">+ Добавить вариант</button>
+        <label style="margin-top:8px;">Подсказка</label>
+        <input type="text" value="${esc(block.data.hint||'')}" placeholder="Подсказка после ответа" oninput="updateBlock('${block.id}','hint',this.value)">
+      </div>`;
+      break;
+    case 'callout':
+      content = `<div class="block-content"><textarea placeholder="Текст заметки..." oninput="updateBlock('${block.id}','text',this.value)">${esc(block.data.text||'')}</textarea></div>`;
+      break;
+    case 'divider':
+      content = `<div class="block-content" style="color:var(--text3);font-size:0.85rem;text-align:center;">────────── Разделитель ──────────</div>`;
+      break;
+    case 'file':
+      content = `<div class="block-content">
+        <label>Ссылка на файл</label>
+        <input type="text" value="${esc(block.data.url||'')}" placeholder="https://..." oninput="updateBlock('${block.id}','url',this.value)">
+        <label style="margin-top:8px;">Название кнопки</label>
+        <input type="text" value="${esc(block.data.label||'')}" placeholder="Скачать материал" oninput="updateBlock('${block.id}','label',this.value)">
+      </div>`;
+      break;
+  }
+  div.innerHTML = `
+    <div class="block-handle">
+      <span class="block-type-label">${typeNames[block.type]||block.type}</span>
+      <div class="block-actions">
+        ${idx>0?`<button class="move-btn" onclick="moveBlock('${block.id}',-1)">↑</button>`:''}
+        ${idx<total-1?`<button class="move-btn" onclick="moveBlock('${block.id}',1)">↓</button>`:''}
+        <button class="bact-btn remove" onclick="removeBlock('${block.id}')">Удалить</button>
+      </div>
+    </div>${content}`;
+  return div;
+}
+
+function addBlock(type) {
+  if (!currentEditLogin) return;
+  const data = getData();
+  const stu = data.students.find(s=>s.login===currentEditLogin);
+  const id = 'b' + Date.now();
+  const defaults = {
+    heading: { level:'h2', text:'' },
+    text: { text:'' },
+    formula: { tex:'' },
+    image: { url:'', caption:'' },
+    video: { url:'', caption:'' },
+    quiz: { question:'', options:['','','',''], correct:0, hint:'' },
+    callout: { text:'' },
+    divider: {},
+    file: { url:'', label:'Скачать' }
+  };
+  stu.blocks.push({ id, type, data: defaults[type] || {} });
+  setData(data);
+  renderBlocks(stu.blocks);
+  setTimeout(() => { const bl = document.getElementById('blocks-list'); if(bl.lastChild) bl.lastChild.scrollIntoView({behavior:'smooth'}); }, 50);
+}
+
+function removeBlock(id) {
+  const data = getData();
+  const stu = data.students.find(s=>s.login===currentEditLogin);
+  stu.blocks = stu.blocks.filter(b=>b.id!==id);
+  setData(data);
+  renderBlocks(stu.blocks);
+}
+
+function moveBlock(id, dir) {
+  const data = getData();
+  const stu = data.students.find(s=>s.login===currentEditLogin);
+  const idx = stu.blocks.findIndex(b=>b.id===id);
+  const newIdx = idx+dir;
+  if (newIdx<0||newIdx>=stu.blocks.length) return;
+  [stu.blocks[idx], stu.blocks[newIdx]] = [stu.blocks[newIdx], stu.blocks[idx]];
+  setData(data);
+  renderBlocks(stu.blocks);
+}
+
+function updateBlock(id, key, val) {
+  const data = getData();
+  const stu = data.students.find(s=>s.login===currentEditLogin);
+  const block = stu.blocks.find(b=>b.id===id);
+  if (block) block.data[key] = val;
+  setData(data);
+}
+
+function updateOption(blockId, optIdx, val) {
+  const data = getData();
+  const stu = data.students.find(s=>s.login===currentEditLogin);
+  const block = stu.blocks.find(b=>b.id===blockId);
+  if (block) block.data.options[optIdx] = val;
+  setData(data);
+}
+
+function addOption(blockId) {
+  const data = getData();
+  const stu = data.students.find(s=>s.login===currentEditLogin);
+  const block = stu.blocks.find(b=>b.id===blockId);
+  if (block && block.data.options.length<6) block.data.options.push('');
+  setData(data);
+  renderBlocks(stu.blocks);
+}
+
+function removeOption(blockId, optIdx) {
+  const data = getData();
+  const stu = data.students.find(s=>s.login===currentEditLogin);
+  const block = stu.blocks.find(b=>b.id===blockId);
+  if (block && block.data.options.length>2) {
+    block.data.options.splice(optIdx,1);
+    if (block.data.correct >= block.data.options.length) block.data.correct = 0;
+  }
+  setData(data);
+  renderBlocks(stu.blocks);
+}
+
+function loadImage(event, blockId) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const data = getData();
+    const stu = data.students.find(s=>s.login===currentEditLogin);
+    const block = stu.blocks.find(b=>b.id===blockId);
+    if (block) block.data.url = e.target.result;
+    setData(data);
+    renderBlocks(stu.blocks);
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderFormula(input, previewEl) {
+  if (!window.katex) return;
+  try { previewEl.innerHTML=''; window.katex.render(input.value, previewEl, {displayMode:true,throwOnError:false}); }
+  catch(e) { previewEl.textContent = 'Ошибка в формуле'; }
+}
+
+function renderAllFormulas() {
+  if (!window.katex) { setTimeout(renderAllFormulas, 300); return; }
+  document.querySelectorAll('[id^="fp-"]').forEach(el => {
+    const bid = el.id.replace('fp-','');
+    const inp = el.previousElementSibling;
+    if (inp && inp.value) {
+      try { el.innerHTML=''; window.katex.render(inp.value, el, {displayMode:true,throwOnError:false}); }
+      catch(e){}
+    }
+  });
+}
+
+function saveContent() {
+  const notice = document.getElementById('saved-notice');
+  notice.classList.add('show');
+  setTimeout(()=>notice.classList.remove('show'), 2000);
+  const gh = getGH();
+  if (gh) syncToGitHub(gh, getData());
+}
+
+// ============================================================
+// STUDENT VIEW
+// ============================================================
+function renderStudentView() {
+  const stu = currentStudent;
+  document.getElementById('sv-name').textContent = stu.name;
+  document.getElementById('sv-subtitle').textContent = 'Ваши учебные материалы';
+  const container = document.getElementById('sv-blocks');
+  container.innerHTML = '';
+  (stu.blocks||[]).forEach(block => {
+    container.appendChild(createViewBlock(block));
+  });
+  if (window._katexReady || window.katex) {
+    setTimeout(()=>{
+      if(window.renderMathInElement) renderMathInElement(container,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+      container.querySelectorAll('.katex-render').forEach(el=>{
+        if(el.dataset.tex && window.katex) {
+          try { el.innerHTML=''; window.katex.render(el.dataset.tex,el,{displayMode:true,throwOnError:false}); }
+          catch(e){}
+        }
+      });
+    }, 200);
+  } else setTimeout(renderStudentView, 500);
+}
+
+function createViewBlock(block) {
+  const div = document.createElement('div');
+  div.className = 'view-block';
+  switch(block.type) {
+    case 'heading':
+      const tag = block.data.level||'h2';
+      div.innerHTML = `<${tag}>${esc(block.data.text||'')}</${tag}>`;
+      break;
+    case 'text':
+      div.innerHTML = `<p>${(block.data.text||'').replace(/\n/g,'<br>')}</p>`;
+      break;
+    case 'formula':
+      div.innerHTML = `<div class="formula-display katex-render" data-tex="${esc(block.data.tex||'')}"></div>`;
+      break;
+    case 'image':
+      if (block.data.url) {
+        div.innerHTML = `<img src="${block.data.url}" alt="${esc(block.data.caption||'')}">
+          ${block.data.caption?`<p class="img-caption">${esc(block.data.caption)}</p>`:''}`;
+      }
+      break;
+    case 'video':
+      const vid = getYoutubeId(block.data.url||'');
+      if (vid) {
+        div.innerHTML = `<div class="video-wrap"><iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen frameborder="0"></iframe></div>
+          ${block.data.caption?`<p class="img-caption">${esc(block.data.caption)}</p>`:''}`;
+      }
+      break;
+    case 'quiz':
+      const qid = 'quiz-' + block.id;
+      const opts = block.data.options||[];
+      let optsHtml = opts.map((o,i)=>`<div class="quiz-opt" id="${qid}-opt-${i}" onclick="selectQuizAnswer('${qid}',${i})">${esc(o||'Вариант '+(i+1))}</div>`).join('');
+      div.innerHTML = `<div class="quiz-card" id="${qid}">
+        <div class="question">${esc(block.data.question||'Вопрос')}</div>
+        ${optsHtml}
+        <button class="quiz-check-btn" onclick="checkQuizAnswer('${qid}',${block.data.correct||0},'${esc(block.data.hint||'')}')">Проверить</button>
+        <div class="quiz-result" id="${qid}-result"></div>
+      </div>`;
+      break;
+    case 'callout':
+      div.innerHTML = `<div class="callout-block">${(block.data.text||'').replace(/\n/g,'<br>')}</div>`;
+      break;
+    case 'divider':
+      div.innerHTML = `<hr class="divider-block">`;
+      break;
+    case 'file':
+      if (block.data.url) {
+        div.innerHTML = `<a class="file-download-btn" href="${block.data.url}" target="_blank" download>
+          📎 ${esc(block.data.label||'Скачать материал')}</a>`;
+      }
+      break;
+  }
+  return div;
+}
+
+let quizSelections = {};
+function selectQuizAnswer(qid, idx) {
+  document.querySelectorAll(`[id^="${qid}-opt-"]`).forEach(el=>el.classList.remove('selected'));
+  document.getElementById(`${qid}-opt-${idx}`)?.classList.add('selected');
+  quizSelections[qid] = idx;
+}
+function checkQuizAnswer(qid, correct, hint) {
+  const sel = quizSelections[qid];
+  const res = document.getElementById(`${qid}-result`);
+  if (sel===undefined) { res.textContent='Выберите вариант ответа'; res.className='quiz-result'; return; }
+  document.querySelectorAll(`[id^="${qid}-opt-"]`).forEach((el,i)=>{
+    el.classList.remove('selected','correct','wrong');
+    if(i===correct) el.classList.add('correct');
+    else if(i===sel && i!==correct) el.classList.add('wrong');
+  });
+  if (sel===correct) {
+    res.textContent = '✓ Правильно! ' + (hint ? hint : 'Отлично!');
+    res.className = 'quiz-result ok';
+  } else {
+    res.textContent = '✗ Неправильно. ' + (hint ? 'Подсказка: ' + hint : 'Попробуйте ещё раз');
+    res.className = 'quiz-result fail';
+  }
+}
+
+// ============================================================
+// GITHUB SYNC
+// ============================================================
+function openGitHubModal() {
+  const gh = getGH()||{};
+  document.getElementById('gh-user').value = gh.user||'';
+  document.getElementById('gh-repo').value = gh.repo||'';
+  document.getElementById('gh-token').value = gh.token||'';
+  document.getElementById('github-modal').style.display='flex';
+}
+function saveGitHubConfig() {
+  const cfg = { user:document.getElementById('gh-user').value.trim(), repo:document.getElementById('gh-repo').value.trim(), token:document.getElementById('gh-token').value.trim() };
+  if(!cfg.user||!cfg.repo||!cfg.token) { alert('Заполните все поля'); return; }
+  setGH(cfg);
+  document.getElementById('github-modal').style.display='none';
+  document.getElementById('github-info').style.display='none';
+  alert('✅ GitHub настроен! Данные будут синхронизироваться.');
+}
+
+async function syncToGitHub(gh, data) {
+  const path = 'data/students.json';
+  const url = `https://api.github.com/repos/${gh.user}/${gh.repo}/contents/${path}`;
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
+  try {
+    let sha = '';
+    const existing = await fetch(url, { headers:{'Authorization':'token '+gh.token} });
+    if (existing.ok) { const j=await existing.json(); sha=j.sha; }
+    await fetch(url, { method:'PUT', headers:{'Authorization':'token '+gh.token,'Content-Type':'application/json'},
+      body: JSON.stringify({ message:'Update student data', content, sha }) });
+  } catch(e) { console.error('GitHub sync error',e); }
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function getYoutubeId(url) {
+  const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
+
+async function tryLoadFromGitHub() {
+  const gh = getGH();
+  if (!gh) return;
+  try {
+    const url = `https://api.github.com/repos/${gh.user}/${gh.repo}/contents/data/students.json`;
+    const res = await fetch(url, { headers:{'Authorization':'token '+gh.token} });
+    if (!res.ok) return;
+    const j = await res.json();
+    const text = decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))));
+    const data = JSON.parse(text);
+    localStorage.setItem('platform_data', JSON.stringify(data));
+  } catch(e) {}
+}
+tryLoadFromGitHub();
+
+document.getElementById('student-pass').addEventListener('keydown', e=>{ if(e.key==='Enter') loginStudent(); });
+document.getElementById('teacher-pass').addEventListener('keydown', e=>{ if(e.key==='Enter') loginTeacher(); });
+</script>
+</body>
+</html>
